@@ -22,10 +22,10 @@ pnpm install
 pnpm dev
 ```
 
-## Production Build
+## Production Build (Static Single-File Output)
 
 ```bash
 pnpm build
 ```
 
-Outputs a self-contained static bundle to `dist/` (`base: './'`) ready for any static host or custom domain.
+Builds a single self-contained `dist/index.html` with all CSS, TypeScript, GLSL shaders, and SVG icon inlined (zero external assets or CORS module requests). Upload either the `dist/` folder or `dist/index.html` directly to any static host (Cloudflare Pages, Netlify Drop, GitHub Pages, S3/R2, Nginx/Caddy).

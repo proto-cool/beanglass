@@ -483,4 +483,8 @@ function main(): void {
   requestAnimationFrame(tick);
 }
 
-main();
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', main, { once: true });
+} else {
+  main();
+}
