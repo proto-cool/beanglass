@@ -1,0 +1,18 @@
+{
+  "name": "Beanglass — Baked Bean Hourglass",
+  "short_name": "Beanglass",
+  "description": "A baked bean hourglass you can play with: real-time bean physics, flowing tomato sauce and refracting glass.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#1e1b22",
+  "theme_color": "#1e1b22",
+  "categories": ["entertainment", "games"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

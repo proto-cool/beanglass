@@ -1,6 +1,45 @@
 import { defineConfig, type Plugin } from 'vite';
 
 /**
+ * Public origin the site is served from. Canonical link, Open Graph/Twitter image URLs,
+ * JSON-LD, robots.txt and sitemap.xml all derive from it (scrapers require absolute URLs).
+ * Override per deploy with `SITE_URL=https://example.com/ pnpm build`.
+ */
+const SITE_URL = (process.env.SITE_URL ?? 'https://beanglass.proto.cool/').replace(/\/*$/, '/');
+
+/**
+ * Injects SITE_URL into index.html (`__SITE_URL__` tokens) and emits robots.txt + sitemap.xml.
+ * Runs `pre` so Vite's HTML asset pass sees absolute https URLs and leaves og:image alone.
+ */
+function seoPlugin(): Plugin {
+  return {
+    name: 'seo-site-url',
+    transformIndexHtml: {
+      order: 'pre',
+      handler: (html) => html.replaceAll('__SITE_URL__', SITE_URL),
+    },
+    generateBundle() {
+      if (this.meta.watchMode) return;
+      const lastmod = new Date().toISOString().slice(0, 10);
+      this.emitFile({
+        type: 'asset',
+        fileName: 'robots.txt',
+        source: `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}sitemap.xml\n`,
+      });
+      this.emitFile({
+        type: 'asset',
+        fileName: 'sitemap.xml',
+        source:
+          '<?xml version="1.0" encoding="UTF-8"?>\n' +
+          '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+          `  <url>\n    <loc>${SITE_URL}</loc>\n    <lastmod>${lastmod}</lastmod>\n  </url>\n` +
+          '</urlset>\n',
+      });
+    },
+  };
+}
+
+/**
  * Strips GLSL comments and redundant indentation during production builds
  * while preserving every newline and preprocessor directive verbatim.
  */
@@ -90,7 +129,7 @@ function singleFileStaticPlugin(): Plugin {
 
 export default defineConfig({
   base: './',
-  plugins: [minifyGlslRawPlugin(), singleFileStaticPlugin()],
+  plugins: [seoPlugin(), minifyGlslRawPlugin(), singleFileStaticPlugin()],
   server: {
     port: 5173,
     open: false,

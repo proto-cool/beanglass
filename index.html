@@ -3,19 +3,77 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Beanglass — Baked Bean Hourglass Simulator</title>
+    <meta name="description" content="A baked bean hourglass you can play with in your browser: real-time bean physics, flowing tomato sauce and refracting glass. Tilt, tap, stir and flip it." />
+    <link rel="canonical" href="__SITE_URL__" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="theme-color" content="#1e1b22" />
-    <meta name="description" content="Beanglass — a hyperrealistic WebGL2 baked bean hourglass simulation playground." />
-    <meta property="og:title" content="Beanglass — Baked Bean Hourglass" />
-    <meta property="og:description" content="A hyperrealistic WebGL2 baked bean hourglass playground with 3D depth physics, coupled tomato sauce fluid, and procedural foley." />
+    <meta name="color-scheme" content="dark" />
+
+    <!-- Open Graph -->
     <meta property="og:type" content="website" />
-    <meta name="twitter:card" content="summary" />
-    <meta name="mobile-web-app-capable" content="yes" />
-    <title>Beanglass — Baked Bean Hourglass</title>
+    <meta property="og:site_name" content="Beanglass" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:url" content="__SITE_URL__" />
+    <meta property="og:title" content="Beanglass — a baked bean hourglass" />
+    <meta property="og:description" content="Real-time bean physics, flowing tomato sauce and blown glass in your browser. Tilt it, tap it, flip it." />
+    <meta property="og:image" content="__SITE_URL__og.jpg" />
+    <meta property="og:image:secure_url" content="__SITE_URL__og.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="A glass hourglass full of baked beans in tomato sauce, beans falling through the neck, beside the Beanglass wordmark." />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Beanglass — a baked bean hourglass" />
+    <meta name="twitter:description" content="Real-time bean physics, flowing tomato sauce and blown glass in your browser. Tilt it, tap it, flip it." />
+    <meta name="twitter:image" content="__SITE_URL__og.jpg" />
+    <meta name="twitter:image:alt" content="A glass hourglass full of baked beans in tomato sauce, beans falling through the neck, beside the Beanglass wordmark." />
+
+    <!-- Icons & install -->
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <!-- Inline SVG icon keeps a favicon when dist/index.html is opened on its own -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231a1310'/%3E%3Cellipse cx='32' cy='32' rx='18' ry='12' transform='rotate(-28 32 32)' fill='%23d43c14'/%3E%3Cellipse cx='29' cy='28' rx='7' ry='3' transform='rotate(-28 29 28)' fill='%23ffd8b0' opacity='0.75'/%3E%3C/svg%3E" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="application-name" content="Beanglass" />
+    <meta name="apple-mobile-web-app-title" content="Beanglass" />
+    <meta name="mobile-web-app-capable" content="yes" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Beanglass",
+        "alternateName": "Baked Bean Hourglass",
+        "url": "__SITE_URL__",
+        "description": "A baked bean hourglass you can play with in your browser: real-time bean physics, flowing tomato sauce and refracting glass. Tilt, tap, stir and flip it.",
+        "image": "__SITE_URL__og.jpg",
+        "screenshot": "__SITE_URL__og.jpg",
+        "applicationCategory": "EntertainmentApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires a browser with WebGL2",
+        "inLanguage": "en",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      }
+    </script>
   </head>
   <body>
-    <canvas id="gl-canvas"></canvas>
+    <canvas id="gl-canvas">
+      An interactive baked bean hourglass: 200 beans in tomato sauce pour through a blown-glass neck. Drag to tilt, tap the glass, stir, or flip it.
+    </canvas>
     <div id="ui-root"></div>
+    <noscript>
+      <div class="webgl-error">
+        <div class="webgl-error-card">
+          <h1>Beanglass</h1>
+          <p>A baked bean hourglass you can play with in your browser: real-time bean physics, flowing tomato sauce and refracting glass. Tilt, tap, stir and flip it.</p>
+          <p>Beanglass needs JavaScript and WebGL2. Turn JavaScript on to play.</p>
+        </div>
+      </div>
+    </noscript>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

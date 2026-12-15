@@ -22,10 +22,29 @@ pnpm install
 pnpm dev
 ```
 
-## Production Build (Static Single-File Output)
+## Production Build
 
 ```bash
 pnpm build
 ```
 
-Builds a single self-contained `dist/index.html` with all CSS, TypeScript, GLSL shaders, and SVG icon inlined (zero external assets or CORS module requests). Upload either the `dist/` folder or `dist/index.html` directly to any static host (Cloudflare Pages, Netlify Drop, GitHub Pages, S3/R2, Nginx/Caddy).
+Builds `dist/index.html` with all CSS, TypeScript and GLSL shaders inlined (no module requests, no CORS), plus the static files that sit beside it:
+
+| File | Purpose |
+| --- | --- |
+| `og.jpg` | 1200×630 social preview (Open Graph / Twitter card) |
+| `favicon.ico`, `favicon.svg`, `apple-touch-icon.png`, `icon-*.png` | Browser, home-screen and install icons |
+| `site.webmanifest` | Install metadata |
+| `robots.txt`, `sitemap.xml` | Generated at build time from the site URL |
+
+Upload the whole `dist/` folder to any static host (Cloudflare Pages, Netlify, GitHub Pages, S3/R2, Nginx/Caddy). `dist/index.html` on its own still runs, but without icons or a link preview.
+
+### Site URL & SEO
+
+The canonical link, `og:url`, `og:image`, the JSON-LD block, `robots.txt` and `sitemap.xml` all use one absolute URL, `https://beanglass.proto.cool/` by default. Override it for another deploy:
+
+```bash
+SITE_URL=https://example.com/beanglass/ pnpm build
+```
+
+In `index.html` the URL is written as `__SITE_URL__`; `vite.config.ts` (`seoPlugin`) fills it in. To refresh the social image, replace `public/og.jpg` (1200×630).
