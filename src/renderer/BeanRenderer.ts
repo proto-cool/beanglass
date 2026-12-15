@@ -525,7 +525,8 @@ export class BeanRenderer {
       const seed = physics.bSeed[i];
       // Subtle interstitial crevice bridge driven by true continuous 3D glass-depth
       const depthFrac = physics.bGlassDepth[i];
-      const w = 0.08 + wet * (0.08 + depthFrac * 0.09);
+      // Heavy enough that touching beans' coats merge into continuous interstitial sauce (field > 0.26)
+      const w = 0.13 + wet * (0.12 + depthFrac * 0.10);
 
       for (let c = 0; c < 3; c++) {
         const off = splatCount * 8;
@@ -533,7 +534,7 @@ export class BeanRenderer {
         sArr[off + 1] = c === 0 ? physics.c0y[i] : c === 1 ? physics.c1y[i] : physics.c2y[i];
         sArr[off + 2] = vx;
         sArr[off + 3] = vy;
-        sArr[off + 4] = (c === 0 ? physics.c0r[i] : c === 1 ? physics.c1r[i] : physics.c2r[i]) * (1.14 + depthFrac * 0.24);
+        sArr[off + 4] = (c === 0 ? physics.c0r[i] : c === 1 ? physics.c1r[i] : physics.c2r[i]) * (1.24 + depthFrac * 0.24);
         sArr[off + 5] = seed;
         sArr[off + 6] = w;
         sArr[off + 7] = 1.0;

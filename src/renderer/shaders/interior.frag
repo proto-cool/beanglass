@@ -199,8 +199,9 @@ void main() {
         float nh = sampleFrontHeight(clamp(vUv + off, vec2(0.002), vec2(0.998)));
         aoOcc += smoothstep(0.020, 0.25, nh - centerH);
       }
-      float ao = clamp(1.0 - (aoOcc / 6.0) * 0.78, 0.28, 1.0);
-      vec3 warmCreviceTint = uSauceColor * 1.15 + vec3(0.075, 0.014, 0.003);
+      float ao = clamp(1.0 - (aoOcc / 6.0) * 0.66, 0.40, 1.0);
+      // Crevices fill with lit sauce, not dark mahogany: no sticker outline around each bean
+      vec3 warmCreviceTint = uSauceColor * 1.6 + uSauceScatterColor * 0.30;
       vec3 coloredAO = mix(warmCreviceTint, vec3(1.0), pow(ao, 1.15));
       float NoL = dot(nBean, L);
       float wrapDiff = clamp((NoL + 0.42) / 1.42, 0.0, 1.0);
@@ -218,11 +219,18 @@ void main() {
       float ndotv = max(0.32, nBean.z);
       float crevicePool = (1.0 - ao) * smoothstep(0.12, 0.55, sauceRaw);
       float shallowDip = smoothstep(0.92, 0.62, beanZ) * 0.82;
-      float grazingFilm = (0.070 + 0.030 * seedVar) / ndotv + shallowDip + orbEdgeThick * 0.36 + crevicePool * 0.68;
+      // Clinging sauce glaze: every wet bean wears a thin film on its crown that thickens into a
+      // wicked meniscus toward the silhouette, so bean edges dissolve into the surrounding sauce.
+      float coat = mix(0.45, 1.0, smoothstep(0.10, 0.55, sauceRaw));
+      float rimT = pow(clamp(1.0 - nBean.z, 0.0, 1.0), 1.4);
+      float glazeFilm = coat * (0.12 + 0.08 * seedVar + 1.05 * rimT);
+      float grazingFilm = (0.070 + 0.030 * seedVar) / ndotv + glazeFilm + shallowDip + orbEdgeThick * 0.36 + crevicePool * 0.68;
       grazingFilm *= (1.0 - glassPress * 0.34);
 
       vec3 trans = exp(-uSauceAbsorption * grazingFilm);
       beanLit = beanLit * trans + uSauceScatterColor * (1.0 - trans.g) * 0.16 * trans.r * macroKey + brothLit * (1.0 - trans.r) * 0.42;
+      // Silhouette meniscus: the outermost rim takes on the surrounding broth so bean and sauce share one surface
+      beanLit = mix(beanLit, turbidBed, coat * smoothstep(0.45, 0.92, rimT) * 0.55);
     }
 
     float sauceCov = sauceMask * (1.0 - exp(-sauceThick * 7.5));
@@ -235,7 +243,8 @@ void main() {
     float coatNoV = max(dot(nCoat, V), 0.18);
     float coatFresnel = schlickFresnel(coatNoV, 0.034);
 
-    float wetRough = mix(0.056, 0.042, effGloss);
+    // Slightly broader on beans: one shared wet sauce film, not hard candy-shell glints per bean
+    float wetRough = mix(0.056, 0.042, effGloss) + beanMask * 0.022;
     vec3 jewelRefl = evalStudioEnvReflection(R_coat, L, uWorldUpLocal, wetRough);
 
     // 5a. Silky curved pure-white liquid meniscus arcs cradling wet bean shoulders inside inter-bean valleys!
@@ -245,7 +254,7 @@ void main() {
     // 5b. Crisp 3D curved studio highlight on detached falling tomato droplets & neck drip tips!
     float dropGloss = inFallCol * sauceMask * smoothstep(0.18, 0.50, dropEdge + 0.22) * 0.96;
     float wetCoverage = clamp(max(beanMask * smoothstep(0.58, 0.82, beanZ), max(valleyFillet * wingQuiet * 1.15, dropGloss)), 0.0, 1.0);
-    float coatGain = effGloss * wetCoverage * mix(0.66, 1.0, dirShadow) * mix(0.74, 1.06, macroKey);
+    float coatGain = effGloss * wetCoverage * mix(0.66, 1.0, dirShadow) * mix(0.74, 1.06, macroKey) * mix(1.0, 0.78, beanMask);
 
     // 5c. Living silky liquid sheen across the open sauce pool + flowing ribbon highlights (ZERO matte flat red paper!)
     vec3 poolRefl = evalStudioEnvReflection(reflect(-V, nWet), L, uWorldUpLocal, 0.13);
